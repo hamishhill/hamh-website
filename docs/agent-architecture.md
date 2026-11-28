@@ -146,9 +146,9 @@ Run `/schedule` and create a weekly routine on this repo: "Use the site-auditor 
 | Node.js 22 + npm | ❌ missing | Tests, typecheck locally |
 | Playwright + axe | ❌ missing | Test Engineer, QA |
 | ESLint | ❌ missing | CI, Reviewer |
-| CI workflows (`ci.yml`, `e2e.yml`) | ❌ missing | Gates |
+| CI workflows (`ci.yml`, `e2e.yml`) | ✅ spec 001 | Gates |
 | Claude GitHub Action + API secret | ❌ missing | Cloud agents (`@claude`) |
-| Vercel protection-bypass secret | ❌ missing | QA on previews |
+| Vercel protection-bypass secret | ✅ in GitHub secrets | QA on previews |
 | Vercel connector team access | ❌ blocked | Release Monitor (logs, errors) |
 | Sanity webhook + `SANITY_REVALIDATE_SECRET` | ❌ missing | Instant content updates |
 | Sanity deploy token in CI | ❌ missing | Content Architect (schema visible to MCP) |
