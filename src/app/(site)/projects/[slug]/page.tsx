@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MetricGrid } from '@/components/MetricGrid'
 import { RichText } from '@/components/RichText'
+import { pageMetadata } from '@/lib/site'
 import { client, sanityFetch } from '@/sanity/client'
 import { PROJECT_QUERY, PROJECT_SLUGS_QUERY } from '@/sanity/queries'
 import { roleYears, type Project } from '@/sanity/types'
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {}
   const title = project.seo?.title || project.title
   const description = project.seo?.description || project.summary
-  return { title, description, alternates: { canonical: `/projects/${slug}` }, openGraph: { title, description, url: `/projects/${slug}` } }
+  return pageMetadata({ title, description, path: `/projects/${slug}` })
 }
 
 export default async function ProjectPage({ params }: Props) {

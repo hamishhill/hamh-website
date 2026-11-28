@@ -5,7 +5,7 @@ import './globals.css'
 import { ContactSection } from '@/components/ContactSection'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteNav } from '@/components/SiteNav'
-import { NAV_ITEMS, SITE_URL, getProfile, getSettings } from '@/lib/site'
+import { NAV_ITEMS, SITE_URL, getProfile, getSettings, pageMetadata } from '@/lib/site'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['opsz'] })
@@ -15,12 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const name = profile?.name || settings?.title || 'Hamish Hill'
   const siteTitle = profile?.headline ? `${name} | ${profile.headline}` : name
   const description = profile?.seo?.description || profile?.valueProposition || settings?.description
+  const base = pageMetadata({ title: siteTitle, description, path: '/' })
   return {
+    ...base,
     metadataBase: new URL(SITE_URL),
     title: { default: profile?.seo?.title || siteTitle, template: `%s · ${name}` },
-    description,
-    openGraph: { type: 'website', siteName: name, title: siteTitle, description, url: '/' },
-    twitter: { card: 'summary_large_image', title: siteTitle, description },
+    openGraph: { ...base.openGraph, siteName: name },
   }
 }
 

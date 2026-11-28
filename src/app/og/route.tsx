@@ -1,11 +1,10 @@
 import { ImageResponse } from 'next/og'
 import { getProfile } from '@/lib/site'
 
-export const alt = 'Hamish Hill, GTM Technology & AI Leader'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+export const revalidate = 3600
 
-export default async function OpenGraphImage() {
+/** Default social share image, referenced by every page's metadata (see pageMetadata). */
+export async function GET() {
   const profile = await getProfile()
   return new ImageResponse(
     (
@@ -27,6 +26,6 @@ export default async function OpenGraphImage() {
         <div style={{ fontSize: 30, marginTop: 32, color: '#545b66', fontFamily: 'sans-serif', maxWidth: 960 }}>{profile?.valueProposition || ''}</div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   )
 }

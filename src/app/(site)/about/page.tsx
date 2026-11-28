@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import { RichText } from '@/components/RichText'
 import { SkillTags } from '@/components/SkillTags'
 import { Timeline } from '@/components/Timeline'
-import { getProfile, getRoles } from '@/lib/site'
+import { getProfile, getRoles, pageMetadata } from '@/lib/site'
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile()
   const description = profile?.aboutTeaser || `About ${profile?.name || 'Hamish Hill'}: career, skills and experience.`
-  return { title: 'About', description, alternates: { canonical: '/about' }, openGraph: { title: 'About', description, url: '/about' } }
+  return pageMetadata({ title: 'About', description, path: '/about' })
 }
 
 export default async function AboutPage() {

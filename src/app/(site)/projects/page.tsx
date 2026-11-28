@@ -2,14 +2,13 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { ProjectCard } from '@/components/ProjectCard'
 import { ProjectFilter } from '@/components/ProjectFilter'
-import { getProjects } from '@/lib/site'
+import { getProjects, pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description: 'Selected GTM technology, AI and revenue operations projects, with scope and results.',
-  alternates: { canonical: '/projects' },
-  openGraph: { title: 'Projects', url: '/projects' },
-}
+  path: '/projects',
+})
 
 export default async function ProjectsPage() {
   const projects = await getProjects()

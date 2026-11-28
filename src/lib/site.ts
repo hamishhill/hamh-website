@@ -15,3 +15,19 @@ export const getProfile = () => sanityFetch<Profile>({ query: PROFILE_QUERY, tag
 export const getSettings = () => sanityFetch<Settings>({ query: SETTINGS_QUERY, tags: ['siteSettings'] })
 export const getProjects = () => sanityFetch<ProjectCard[]>({ query: PROJECTS_QUERY, tags: ['project'] })
 export const getRoles = () => sanityFetch<Role[]>({ query: ROLES_QUERY, tags: ['role'] })
+
+const OG_IMAGE = { url: '/og', width: 1200, height: 630, alt: 'Hamish Hill, GTM Technology & AI Leader' }
+
+/**
+ * Complete per-page metadata. Next.js replaces (not merges) `openGraph` and
+ * `twitter` objects from the layout, so every page sets them in full here.
+ */
+export function pageMetadata({ title, description, path }: { title?: string; description?: string; path: string }) {
+  return {
+    ...(title ? { title } : {}),
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: 'website' as const, title, description, url: path, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image' as const, title, description, images: [OG_IMAGE.url] },
+  }
+}
