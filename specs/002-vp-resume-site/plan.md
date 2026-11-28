@@ -1,7 +1,7 @@
 ---
 spec: 002
 size: L                # S skips Gate B
-status: Draft          # Draft | Approved
+status: Approved       # Draft | Approved
 ---
 
 # Plan: Interactive VP resume site
