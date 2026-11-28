@@ -1,4 +1,5 @@
-import { defineArrayMember, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
+import { ImageIcon } from '@sanity/icons/Image'
 
 export const blockContent = defineType({
   name: 'blockContent',
@@ -22,6 +23,15 @@ export const blockContent = defineType({
           },
         ],
       },
+    }),
+    defineArrayMember({
+      name: 'architectureDiagram',
+      title: 'Architecture diagram',
+      type: 'object',
+      icon: ImageIcon,
+      description: 'Inserts the agentic development flow diagram (drawn in code).',
+      fields: [defineField({ name: 'caption', type: 'string' })],
+      preview: { select: { title: 'caption' }, prepare: ({ title }) => ({ title: 'Architecture diagram', subtitle: title }) },
     }),
   ],
 })

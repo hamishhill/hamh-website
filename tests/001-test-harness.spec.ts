@@ -4,10 +4,11 @@ import { expect, test, type Page } from '@playwright/test'
 // Spec 001: smoke tests (AC-3) and accessibility scans (AC-4).
 // Assert structure, never copy, so content edits in Sanity don't break tests.
 
-async function firstInsightPath(page: Page): Promise<string> {
-  await page.goto('/insights')
-  const href = await page.locator('main a[href^="/insights/"]').first().getAttribute('href')
-  expect(href, 'expected at least one published insight linked from /insights').toBeTruthy()
+// Spec 002 (AC-12) retired /insights; the listing and detail smoke tests now target /projects.
+async function firstListedPath(page: Page): Promise<string> {
+  await page.goto('/projects')
+  const href = await page.locator('main a[href^="/projects/"]').first().getAttribute('href')
+  expect(href, 'expected at least one published project linked from /projects').toBeTruthy()
   return href!
 }
 
@@ -26,12 +27,12 @@ test.describe('AC-3: smoke tests', () => {
     await expectPage(page, '/about')
   })
 
-  test('AC-3: /insights returns 200 and shows its main heading', async ({ page }) => {
-    await expectPage(page, '/insights')
+  test('AC-3: /projects returns 200 and shows its main heading', async ({ page }) => {
+    await expectPage(page, '/projects')
   })
 
-  test('AC-3: first listed insight returns 200 and shows its title', async ({ page }) => {
-    await expectPage(page, await firstInsightPath(page))
+  test('AC-3: first listed project returns 200 and shows its title', async ({ page }) => {
+    await expectPage(page, await firstListedPath(page))
   })
 
   test('AC-3: /sitemap.xml returns 200 and lists URLs', async ({ request }) => {
@@ -67,10 +68,10 @@ const widths = [
 
 test.describe('AC-4: accessibility', () => {
   for (const vp of widths) {
-    for (const path of ['/', '/about', '/insights', 'first-insight']) {
+    for (const path of ['/', '/about', '/projects', 'first-listed']) {
       test(`AC-4: ${path} has no serious or critical axe violations at ${vp.name}`, async ({ page }, testInfo) => {
         await page.setViewportSize({ width: vp.width, height: vp.height })
-        const target = path === 'first-insight' ? await firstInsightPath(page) : path
+        const target = path === 'first-listed' ? await firstListedPath(page) : path
         await page.goto(target)
         await expect(page.locator('main')).toBeVisible()
 
