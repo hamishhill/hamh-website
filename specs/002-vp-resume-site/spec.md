@@ -1,10 +1,10 @@
 ---
 id: 002
 title: Interactive VP resume site
-status: Draft          # Draft | Approved | In progress | In review | Shipped | Dropped
+status: Approved        # Draft | Approved | In progress | In review | Shipped | Dropped
 size: TBD              # S | M | L (set by Solution Architect)
 issue: none
-approved_by: 
+approved_by: Hamish (2026-11-28)
 ---
 
 # Interactive VP resume site
@@ -87,4 +87,4 @@ Migrated from the source artifact, then revised for the new headline by the Cont
 - [x] **Headline:** "GTM Technology & AI Leader". *Decided 2026-11-28.*
 - [x] **Audience lens:** no; one combined narrative. *Decided 2026-11-28.*
 - [x] **Extras:** add clear navigation for Projects and About, plus an agentic-architecture showcase project; no PDF, headshot or Insights. *Decided 2026-11-28.*
-- [ ] **Showcase openness:** the repo is private. Should the *How this site is built* page link to anything on GitHub (for example by making `specs/` and `docs/` public in a separate public repo), or describe it with screenshots and diagrams only? *Default if unanswered: diagrams and excerpts only, no repo links.*
+- [x] **Showcase openness:** the repo is private. Should the *How this site is built* page link to anything on GitHub (for example by making `specs/` and `docs/` public in a separate public repo), or describe it with screenshots and diagrams only? *Decided 2026-11-28: diagrams and excerpts only, no repo links.*
