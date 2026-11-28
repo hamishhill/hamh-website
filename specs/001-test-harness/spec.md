@@ -1,8 +1,8 @@
 ---
 id: 001
 title: Test harness and CI checks
-status: Approved        # Draft | Approved | In progress | In review | Shipped | Dropped
-size: TBD              # S | M | L (set by Solution Architect)
+status: In progress     # Draft | Approved | In progress | In review | Shipped | Dropped
+size: M                # S | M | L (set by Solution Architect)
 issue: none
 approved_by: Hamish (2026-11-28)
 ---

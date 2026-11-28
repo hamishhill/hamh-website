@@ -1,7 +1,7 @@
 ---
 spec: 001
 size: M                # S skips Gate B
-status: Draft          # Draft | Approved
+status: Approved       # Draft | Approved
 ---
 
 # Plan: Test harness and CI checks
