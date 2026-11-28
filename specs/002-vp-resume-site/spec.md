@@ -2,7 +2,7 @@
 id: 002
 title: Interactive VP resume site
 status: Approved        # Draft | Approved | In progress | In review | Shipped | Dropped
-size: TBD              # S | M | L (set by Solution Architect)
+size: L                # S | M | L (set by Solution Architect)
 issue: none
 approved_by: Hamish (2026-11-28)
 ---
