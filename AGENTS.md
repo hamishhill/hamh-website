@@ -40,3 +40,6 @@ src/components/               Shared React components
 
 ## Spec-driven workflow
 All non-trivial changes follow [docs/agent-architecture.md](docs/agent-architecture.md): **spec → plan → build → verify → release**, with human gates. No code without an approved `specs/NNN-slug/spec.md`. Agent definitions live in `.claude/agents/`; phase commands are `/specify`, `/plan`, `/build`, `/verify`, `/release`.
+
+## Tests
+Conventions are in [tests/README.md](tests/README.md): one file per spec (`tests/NNN-slug.spec.ts`), test names start with `AC-n:`, and tests run against a deployed URL with `BASE_URL=<url> npm run test:e2e`. Before pushing, run `npm run lint` and `npm run typecheck`. **Never weaken, skip or delete a test to make it pass.**
