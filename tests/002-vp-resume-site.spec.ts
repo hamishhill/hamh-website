@@ -259,9 +259,10 @@ test.describe('AC-10: accessibility', () => {
     }
   }
 
-  test('AC-10: skip link moves focus to main content', async ({ page }) => {
+  test('AC-10: skip link moves focus to main content', async ({ page, browserName }) => {
     await page.goto('/')
-    await page.keyboard.press('Tab')
+    // Safari only tabs to links with Option+Tab unless "Press Tab to highlight each item" is enabled.
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
     const skip = page.getByRole('link', { name: 'Skip to content' })
     await expect(skip).toBeFocused()
     await page.keyboard.press('Enter')
