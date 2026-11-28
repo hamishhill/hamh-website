@@ -33,17 +33,20 @@ The spec-driven workflow assumes every acceptance criterion is checked by an aut
 - **AC-6:** Given a developer with Node.js 22, when they run `npm ci` and then `npm run lint`, `npm run typecheck`, and `BASE_URL=<url> npm run test:e2e`, then each command runs the same checks as CI.
 - **AC-7:** Given the repository, then `package-lock.json` is committed, CI installs with `npm ci`, and the Vercel build still succeeds.
 - **AC-8:** Given the test conventions, then `AGENTS.md` (or `tests/README.md`) documents where tests live, the `AC-n:` naming rule, how to run them against a preview, and that tests must never be weakened to pass.
+- **AC-9:** Given the end-to-end suite (AC-3 and AC-4), then it runs in both Chromium and WebKit (Safari engine), and a failure in either browser fails the `e2e` check.
 
 ## Content
 - None. No Sanity content changes.
 
 ## Non-functional requirements
 - No change to how the public site looks or behaves.
-- Combined CI time per PR under 10 minutes.
+- Combined CI time per PR under 10 minutes, with both browsers.
 - No secrets in the repository. The Vercel bypass value is read from a GitHub Actions secret.
 - Tests must not depend on placeholder copy wording, so they keep passing when copy is edited in Sanity.
 
-## Dependencies (human actions before AC-2 can pass)
+## Dependencies (human actions)
+- **Before build starts:** install Node.js 22 LTS on the Mac (nodejs.org), so the lockfile (AC-7) is generated locally and checks can run before pushing.
+- **Before AC-2 can pass:**
 - Vercel → Project → Settings → Deployment Protection: generate **Protection Bypass for Automation**.
 - GitHub → Settings → Secrets → Actions: add it as `VERCEL_AUTOMATION_BYPASS_SECRET`.
 
@@ -55,6 +58,6 @@ The spec-driven workflow assumes every acceptance criterion is checked by an aut
 - Scheduled tests against production.
 
 ## Open questions
-- [ ] **Accessibility strictness:** should serious/critical axe violations fail the `e2e` check from day one (recommended), or only warn until existing issues are fixed?
-- [ ] **Lockfile without local Node:** generating `package-lock.json` needs Node. Will you install Node.js 22 first (recommended), or should the implementation generate the lockfile in a one-off CI job?
-- [ ] **Browsers:** is Chromium alone enough for now (recommended, fastest), or should WebKit (Safari) also run?
+- [x] **Accessibility strictness:** serious/critical axe violations fail the `e2e` check from day one (AC-4). *Decided by Hamish, 2026-11-28.*
+- [x] **Lockfile:** Hamish installs Node.js 22 locally; the lockfile is generated there (see Dependencies). *Decided 2026-11-28.*
+- [x] **Browsers:** Chromium and WebKit (AC-9). *Decided 2026-11-28.*
