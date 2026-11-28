@@ -9,7 +9,12 @@ const getHome = () => sanityFetch<Page>({ query: PAGE_QUERY, params: { slug: 'ho
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getHome()
-  return { title: page?.seo?.title || undefined, description: page?.seo?.description || page?.intro }
+  // Omit `title` when unset so the layout's default site title applies
+  // (an explicit `title: undefined` removes the <title> element).
+  return {
+    ...(page?.seo?.title ? { title: page.seo.title } : {}),
+    description: page?.seo?.description || page?.intro,
+  }
 }
 
 export default async function HomePage() {
