@@ -37,3 +37,6 @@ src/components/               Shared React components
 | `NEXT_PUBLIC_SANITY_DATASET` | `production` |
 | `SANITY_API_READ_TOKEN` | Reserved for draft preview (not used yet) |
 | `SANITY_REVALIDATE_SECRET` | Shared secret for the Sanity → `/api/revalidate` webhook |
+
+## Spec-driven workflow
+All non-trivial changes follow [docs/agent-architecture.md](docs/agent-architecture.md): **spec → plan → build → verify → release**, with human gates. No code without an approved `specs/NNN-slug/spec.md`. Agent definitions live in `.claude/agents/`; phase commands are `/specify`, `/plan`, `/build`, `/verify`, `/release`.

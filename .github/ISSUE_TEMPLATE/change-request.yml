@@ -1,0 +1,20 @@
+name: Change request
+description: Ask for a website change. An agent turns this into a spec.
+labels: ["spec:needed"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What do you want?
+      description: Describe the change and who it is for. No need for technical detail.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why now?
+  - type: textarea
+    id: done
+    attributes:
+      label: How will we know it's done?
+      description: Optional. Examples of what a visitor should see or be able to do.
