@@ -1,26 +1,21 @@
 import type { MetadataRoute } from 'next'
-import { client } from '@/sanity/client'
 import { defineQuery } from 'next-sanity'
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hamh-website.vercel.app'
+import { client } from '@/sanity/client'
+import { SITE_URL } from '@/lib/site'
 
 const SITEMAP_QUERY = defineQuery(`{
-  "pages": *[_type == "page" && defined(slug.current)]{ "slug": slug.current, _updatedAt },
-  "posts": *[_type == "post" && defined(slug.current)]{ "slug": slug.current, _updatedAt }
+  "profile": *[_type == "profile" && _id == "profile"][0]._updatedAt,
+  "projects": *[_type == "project" && defined(slug.current)] | order(orderRank asc){ "slug": slug.current, _updatedAt }
 }`)
-
-type Entry = { slug: string; _updatedAt: string }
 
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { pages, posts } = await client.fetch<{ pages: Entry[]; posts: Entry[] }>(SITEMAP_QUERY)
+  const { profile, projects } = await client.fetch<{ profile?: string; projects: { slug: string; _updatedAt: string }[] }>(SITEMAP_QUERY)
   return [
-    ...pages.map((p) => ({
-      url: p.slug === 'home' ? baseUrl : `${baseUrl}/${p.slug}`,
-      lastModified: p._updatedAt,
-    })),
-    { url: `${baseUrl}/insights` },
-    ...posts.map((p) => ({ url: `${baseUrl}/insights/${p.slug}`, lastModified: p._updatedAt })),
+    { url: SITE_URL, lastModified: profile },
+    { url: `${SITE_URL}/about`, lastModified: profile },
+    { url: `${SITE_URL}/projects` },
+    ...projects.map((p) => ({ url: `${SITE_URL}/projects/${p.slug}`, lastModified: p._updatedAt })),
   ]
 }
